@@ -439,8 +439,12 @@ end
 -- ==================== IMPORTED FEATURES ====================
 local infJumpConn = nil
 local lastInfJump = 0
-local function getHumanoid() local char = LocalPlayer.Character return char and char:FindFirstChildOfClass("Humanoid") end
-local function getHRP() local char = LocalPlayer.Character return char and char:FindFirstChild("HumanoidRootPart") end
+
+local function getHRP()
+    local char = LocalPlayer.Character
+    return char and char:FindFirstChild("HumanoidRootPart")
+end
+
 local function startInfJump()
     if infJumpConn then return end
     infJumpConn = UserInputService.JumpRequest:Connect(function()
@@ -808,7 +812,7 @@ local function ToggleAPSpammer(v)
             task.spawn(function()
                 if not LocalPlayer.Character then LocalPlayer.CharacterAdded:Wait() end
                 task.wait(1)
-                local ok, net = pcall(function() return ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Net") end)
+                local ok, net = pcall(function() return ReplicatedStorage:WaitForChild("Packages"):WaitForChild("Net", 5) end)
                 if not ok or not net then return end
                 local children = net:GetChildren()
                 local byIdx, byName = {}, {}
@@ -1922,4 +1926,4 @@ task.spawn(function()
 end)
 
 updateAllTheme()
-print("XDS Flash TP - Fully Updated with All Fixes")
+print("✅ XDS Flash TP - Fixed & Loaded Successfully!")
